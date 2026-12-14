@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instafy"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "instagrapi",
+    "jellyfish",
+    "spotapi>=2,<3",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+browser = ["spotapi[browser]"]
+keyring = ["spotapi[keyring]"]
+
+[tool.setuptools]
+py-modules = ["app", "backend"]

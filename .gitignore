@@ -1,0 +1,5 @@
+session.json
+.venv/
+.venv-1/
+__pycache__/
+*.egg-info/

@@ -1,0 +1,4 @@
+instagrapi
+jellyfish
+spotapi>=2,<3
+streamlit
