@@ -1,3 +1,5 @@
+"""Find likely indie-artist tracks in Instagram likes and add missing tracks to Spotify."""
+
 import os
 from typing import Union
 
@@ -56,6 +58,7 @@ class Instafy:
         if self.spotify_client is None:
             raise RuntimeError("Spotify client is not initialized; log in first.")
 
+        # Reuse one named playlist across runs so its current tracks can be checked.
         playlist_name = "Instagram Discoveries"
         playlist_handler = spotapi.PlaylistHandler(self.spotify_client)
         new_playlist = None
@@ -68,6 +71,7 @@ class Instafy:
 
         if new_playlist is None:
             new_playlist = await playlist_handler.create_playlist(playlist_name)
+        # Caption phrases are only one of several signals used to score a track.
         key_terms = [
             "my song",
             "i wrote this",
@@ -78,6 +82,11 @@ class Instafy:
             "newmusic",
         ]
         tracks_added = 0
+        # Seed from the playlist so tracks added by earlier searches are skipped too.
+        existing_track_ids: set[str] = set()
+        async for item in new_playlist.items():
+            if item.uri and item.uri.startswith("spotify:track:"):
+                existing_track_ids.add(item.uri.rsplit(":", 1)[-1])
 
         for media in self.liked:
             music_info = (media.clips_metadata or {}).get("music_info") or {}
@@ -103,6 +112,7 @@ class Instafy:
                 else 0
             )
 
+            # Combine creator similarity and reel metadata to filter likely artist promotion.
             confidence = 0.1
             if song_artist_ig and (
                 reel_creator == song_artist_ig or username_relatedness > 0.7
@@ -118,6 +128,7 @@ class Instafy:
             if confidence < 0.55:
                 continue
 
+            # Instagram may omit the Spotify ID, so resolve the track from its title and artist.
             if not spotify_id:
                 title = (
                     spotify_metadata.get("name")
@@ -139,13 +150,16 @@ class Instafy:
                     continue
                 spotify_id = results.tracks[0].id
 
-            await new_playlist.add_tracks(str(spotify_id))
+            track_id = str(spotify_id).rsplit(":", 1)[-1]
+            if track_id in existing_track_ids:
+                continue
+
+            await new_playlist.add_tracks(track_id)
+            existing_track_ids.add(track_id)
             tracks_added += 1
 
-        return {
-            "playlist_uri": new_playlist.playlist_id,
-            "tracks_added": tracks_added,
-        }
+        return new_playlist.playlist_id
+        
 
 
 async def run_backend(session: Instafy) -> dict[str, int | str]:
@@ -161,4 +175,5 @@ async def run_backend(session: Instafy) -> dict[str, int | str]:
         ) from error
     finally:
         if session.spotify_client is not None:
+            # Close the network client after success or failure.
             await session.spotify_client.close()

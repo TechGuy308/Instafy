@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Instafy",
+    "version": "1.0",
+    "description": "Take the indie artists from your liked reels and add them on spotify",
+    "icons": {
+        "48": "Spotify Waves on Retro Gradient.png"
+    },
+    "permissions": [
+        "cookies"
+    ],
+    "host_permissions": [
+        "https://instagram.com/*",
+        "https://open.spotify.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    }
+}

@@ -1,0 +1,139 @@
+/* Retro-styled layout and controls for the Chrome extension popup. */
+
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&display=swap');
+
+:root {
+    --paper: #FBF1E8;
+    --ink: #4B3B4A;
+    --marigold: #F6C453;
+    --bubblegum: #F0629A;
+    --periwinkle: #7C9CF5;
+    --shadow: #C9A9C4;
+}
+
+body {
+    width:730px;
+    background: var(--paper);
+    background-image:
+        radial-gradient(rgba(75, 59, 74, 0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+    font-family: 'Courier Prime', monospace;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    margin: 0;
+    padding: 24px;
+}
+
+div {
+    position: relative;
+    width: 600px;
+    background: #FFF8F0;
+    border: 2px dashed var(--ink);
+    padding: 20px 18px 24px;
+    transform: rotate(-1.2deg);
+    box-shadow: 6px 6px 0 var(--shadow);
+}
+
+div::before {
+    content: "✧ now playing ✧";
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    background: var(--marigold);
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 2px solid var(--ink);
+    transform: rotate(2deg);
+}
+
+h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--bubblegum);
+    margin: 10px 0 16px;
+    text-shadow: 2px 2px 0 var(--shadow);
+    transform: rotate(-1deg);
+}
+
+#search_range {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    padding: 8px 10px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+}
+
+#search_range::placeholder {
+    color: #9A8691;
+    font-style: italic;
+}
+
+#search_range:focus {
+    background: #fff;
+    border-color: var(--periwinkle);
+}
+
+#search_button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    background: var(--periwinkle);
+    color: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#search_button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--shadow);
+}
+
+#search_button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+#status {
+    margin-top: 14px;
+    padding: 6px 8px;
+    font-size: 11px;
+    min-height: 14px;
+    border-left: 3px solid var(--marigold);
+    background: rgba(75, 59, 74, 0.04);
+}
+
+#status:empty {
+    border-left-color: transparent;
+}
+
+#status::before {
+    content: "> ";
+    color: var(--periwinkle);
+}
+
+#embed-container {
+    margin-top: 16px;
+    min-height: 2px;
+}
+
+#embed-container:not(:empty) {
+    width: 100%;
+    
+}

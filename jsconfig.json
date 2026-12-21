@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "types": [
+            "chrome"
+        ]
+    },
+    "include": [
+        "*.js"
+    ]
+}
