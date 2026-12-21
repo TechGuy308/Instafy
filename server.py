@@ -2,19 +2,26 @@
 
 from flask import Flask, jsonify, render_template, request
 from flask_cors import CORS
-
-from backend import *
+import os
+from backend import run_backend, Instafy
 import asyncio
 from urllib.parse import quote
 
 app = Flask(__name__)
 CORS(app)
 
+API_TOKEN = os.environ.get("INSTAFY_TOKEN")
+
+@app.before_request
+def check_token():
+    if request.headers.get("X-Instafy-Token") != API_TOKEN:
+        return jsonify({"message": "Unauthorized"}), 401
+
+
 @app.route("/search", methods=["POST"])
 def search():
     data = request.get_json()
-    print("hello world")
-    print(str(data))
+    
     session_id = data.get("session_id")
     sp_dc = data.get("sp_dc")
     search_number = data.get("search_number")
@@ -42,7 +49,7 @@ def search():
             return jsonify({"url": str(playlist_url)})
                     
     except Exception as e:
-        print("Try Again, Error: " + str(e))
+        
         return "Try Again, Error: " + str(e)
     
 

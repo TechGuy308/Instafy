@@ -9,7 +9,7 @@ let api_url = "http://localhost:5000";
 const button = document.getElementById("search_button");
 const statusText = document.getElementById("status");
 const container = document.getElementById('embed-container');
-
+const API_TOKEN = "SUDOHKR9vyR-YIBvrpi412HIuoIj3t-CJTl9KSJy8hY";
 
 
 
@@ -37,7 +37,7 @@ async function sendData(){
             sp_dc: sp_dc.value,
             search_number: reel_number };
         const response = await fetch(`${api_url}/search`, {
-            headers: { "Content-Type": "application/json", },
+            headers: { "Content-Type": "application/json", "X-Instafy-Token": API_TOKEN, },
             body: JSON.stringify(items),
             method: "POST",
         });
