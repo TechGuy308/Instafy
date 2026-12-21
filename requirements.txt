@@ -1,3 +1,5 @@
+Flask
+flask-cors
 instagrapi
 jellyfish
 spotapi>=2,<3
