@@ -25,16 +25,16 @@ It uses existing Instagram and Spotify session cookies, so it is distributed fro
    **Windows**
 
    ```powershell
-   py server.py
+   py -B server.py
    ```
 
    **macOS and Linux**
 
    ```sh
-   python3 server.py
+   python3 -B server.py
    ```
 
-   Leave the terminal open while using Instafy. The server listens only on your own computer at `127.0.0.1:5000`.
+   Leave the terminal open while using Instafy. Searches run on the local server, so closing the extension popup will not stop one; reopening the popup resumes checking its status. The server listens only on your own computer at `127.0.0.1:5000`. Restarting or closing the server does stop any in-progress search.
 6. Log in to Instagram and Spotify in Chrome, open the extension, enter how many liked reels to check, and choose **Find Artists**.
 
 The extension sends your Instagram `sessionid` and Spotify `sp_dc` cookies to the local server on your computer. Instafy does not send them to a separately hosted server.

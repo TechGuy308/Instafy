@@ -7,7 +7,8 @@
         "48": "Spotify Waves on Retro Gradient.png"
     },
     "permissions": [
-        "cookies"
+        "cookies",
+        "storage"
     ],
     "host_permissions": [
         "https://instagram.com/*",
