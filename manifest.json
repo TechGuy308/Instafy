@@ -11,7 +11,8 @@
     ],
     "host_permissions": [
         "https://instagram.com/*",
-        "https://open.spotify.com/*"
+        "https://open.spotify.com/*",
+        "http://127.0.0.1/*"
     ],
     "action": {
         "default_popup": "popup.html"
