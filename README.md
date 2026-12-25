@@ -1,4 +1,5 @@
-<img width="1280" height="640" alt="repository-open-graph-template" src="https://github.com/user-attachments/assets/32cd4414-cb90-4f36-a27d-4970c10f22e7" />
+<img width="1254" height="1254" alt="Spotify Waves on Retro Gradient" src="https://github.com/user-attachments/assets/1f4f64b8-4940-44aa-a3a0-63fb178981e3" />
+
 
 Instafy finds likely indie-artist tracks in your liked Instagram reels and adds them to a Spotify playlist named "Instagram Discoveries".
 It uses existing Instagram and Spotify session cookies, so it is distributed from GitHub rather than the Chrome Web Store.
