@@ -1,4 +1,5 @@
-<img width="1254" height="1254" alt="Spotify Waves on Retro Gradient" src="https://github.com/user-attachments/assets/1f4f64b8-4940-44aa-a3a0-63fb178981e3" />
+<img width="1253" height="509" alt="Spotify Waves on Retro 2" src="https://github.com/user-attachments/assets/53c3aea3-d9a2-44ae-be31-55b857670ed9" />
+
 
 
 Instafy finds likely indie-artist tracks in your liked Instagram reels and adds them to a Spotify playlist named "Instagram Discoveries".
