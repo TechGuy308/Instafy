@@ -12,7 +12,8 @@
 }
 
 body {
-    width:730px;
+    width: 100%;
+    box-sizing: border-box;
     background: var(--paper);
     background-image:
         radial-gradient(rgba(75, 59, 74, 0.05) 1px, transparent 1px);
@@ -24,11 +25,12 @@ body {
     align-items: center;
     min-height: 300px;
     margin: 0;
+    align-self: center;
     padding: 24px;
 }
 
 div {
-    position: relative;
+    
     width: 600px;
     background: #FFF8F0;
     border: 2px dashed var(--ink);

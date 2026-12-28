@@ -7,14 +7,19 @@
         "48": "Spotify Waves on Retro Gradient.png"
     },
     "permissions": [
-        "cookies"
+        "cookies",
+        "sidePanel"
     ],
     "host_permissions": [
         "https://instagram.com/*",
         "https://open.spotify.com/*",
         "http://127.0.0.1/*"
     ],
+
     "action": {
-        "default_popup": "popup.html"
+        "default_title": "Open App"
+    },
+    "background": {
+        "service_worker": "background.js"
     }
 }
